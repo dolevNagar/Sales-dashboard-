@@ -3,31 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>דשבורד רומינג וקשרי מפעילים — דמו | דולב נגר</title>
-<meta name="description" content="דשבורד דמו: ניתוח תעבורת רומינג, התחשבנויות מפעילים, ניצול חבילות ובקרת חריגות. נתונים סינתטיים.">
+<title>השוואת חברות תקשורת — מכירות וביצועים | דולב נגר</title>
+<meta name="description" content="השוואה פשוטה וברורה של סלקום, פרטנר ובזק: הכנסות, רווח ומחיר מניה. נתונים אמיתיים מהדוחות ומהבורסה.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root{--bg:#f4f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#0284c7;--green:#059669;--red:#dc2626;--border:#e2e8f0}
   html,body{overflow-x:hidden} *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);padding:28px 16px}
   .wrap{max-width:1020px;margin:auto}
-  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
-  h1{font-size:1.7rem;margin:0 0 4px} .sub{color:var(--muted)}
-  .badge{background:#fef3c7;color:#92400e;border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
-  .kpi{border-top:4px solid var(--accent)} .kpi .label{color:var(--muted);font-size:.9rem}
-  .kpi .value{font-size:1.7rem;font-weight:800;margin:4px 0} .date{color:var(--muted);font-size:.8rem}
+  header{margin-bottom:20px} h1{font-size:1.7rem;margin:0 0 4px} .sub{color:var(--muted);line-height:1.6}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-bottom:16px}
+  .kpi{border-top:4px solid var(--accent);margin-bottom:0} .kpi .label{color:var(--muted);font-size:.95rem}
+  .kpi .value{font-size:1.6rem;font-weight:800;margin:4px 0} .date{color:var(--muted);font-size:.85rem;line-height:1.5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:1.35rem}.kpis{grid-template-columns:1fr 1fr}body{padding:18px 10px}.card{padding:14px}}
+  h2{font-size:1.1rem;margin:0 0 4px} .explain{color:var(--muted);font-size:.92rem;margin:0 0 12px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right}
+  th{color:var(--muted)} td.num{font-variant-numeric:tabular-nums;font-weight:700}
+  .up{color:var(--green)} .down{color:var(--red)}
   .ranges{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .ranges button{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 18px;cursor:pointer}
   .ranges button.active{background:var(--accent);color:#fff;font-weight:700;border-color:var(--accent)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:1.35rem}.kpis{grid-template-columns:1fr 1fr}body{padding:18px 10px}.card{padding:14px}}
-  .chart-card h2{font-size:1.05rem;margin:0 0 4px} .chart-card p{color:var(--muted);font-size:.88rem;margin:0 0 12px;line-height:1.5}
-  table{width:100%;border-collapse:collapse;font-size:.92rem;display:block;overflow-x:auto;white-space:nowrap}
-  th,td{padding:8px;border-bottom:1px solid var(--border);text-align:right}
-  th{color:var(--muted)} td.num{font-variant-numeric:tabular-nums;font-weight:700}
-  .up{color:var(--green)} .down{color:var(--red)}
   .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .skills span{background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:.88rem}
   footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:26px;line-height:1.9}
@@ -37,79 +35,70 @@
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>דשבורד רומינג וקשרי מפעילים</h1>
-      <div class="sub">תעבורה · התחשבנויות · ניצול חבילות · בקרת חריגות — כלי עבודה לאנליסט רומינג</div>
-    </div>
-    <div class="badge">נתוני דמו סינתטיים</div>
+    <h1>השוואת חברות תקשורת בישראל</h1>
+    <div class="sub">סלקום · פרטנר · בזק (החברה האם של פלאפון) — כמה כל חברה מוכרת, כמה היא מרוויחה,
+    ואיך המניה שלה זזה. כל המספרים אמיתיים: הכנסות ורווח מהדוחות הרבעוניים, מניות מהבורסה, מתעדכן כל יום מסחר.</div>
   </header>
 
-  <div class="kpis" id="kpis"></div>
-
-  <div class="ranges" id="ranges">
-    <button data-days="30">30 יום</button>
-    <button data-days="90" class="active">90 יום</button>
-    <button data-days="180">חצי שנה</button>
+  <div class="kpis">
+    <div class="card kpi" style="border-top-color:#7c3aed"><div class="label">סלקום — הכנסות רבעון 3 2026</div>
+      <div class="value">1.06 מיליארד ₪</div><div class="date">רווח נקי 103 מיליון ₪, הגבוה ביותר שלה ביותר מעשור</div></div>
+    <div class="card kpi" style="border-top-color:#0284c7"><div class="label">פרטנר — הכנסות רבעון 3 2026</div>
+      <div class="value">829 מיליון ₪</div><div class="date">רווח נקי 101 מיליון ₪, כ־2.7 מיליון מנויי סלולר</div></div>
+    <div class="card kpi" style="border-top-color:#059669"><div class="label">בזק — הכנסות רבעון 3 2026</div>
+      <div class="value">2.17 מיליארד ₪</div><div class="date">הקבוצה הגדולה בענף: בזק קווי, פלאפון ו־yes</div></div>
   </div>
 
-  <div class="card chart-card" style="margin-bottom:16px">
-    <h2>תעבורת נתונים יומית לפי מפעיל (GB)</h2>
-    <p>דוח רומינג שוטף: מעקב יומי אחר נפחי תעבורה, עונתיות (קיץ/חגים) וסופי שבוע.</p>
-    <canvas id="trafficChart" height="200"></canvas>
+  <div class="card">
+    <h2>כמה כל חברה מוכרת בכל רבעון? (מיליוני ₪)</h2>
+    <p class="explain">הכנסות רבעוניות מהדוחות הרשמיים. בזק גדולה בערך פי שניים מהאחרות, כי היא קבוצה של כמה חברות.</p>
+    <canvas id="revChart" height="210"></canvas>
   </div>
 
   <div class="grid">
-    <div class="card chart-card">
-      <h2>הכנסות מול עלויות רומינג (₪ ליום)</h2>
-      <p>מרווח גולמי יומי — הבסיס לבקרת רווחיות מול מפעילים.</p>
-      <canvas id="marginChart" height="230"></canvas>
+    <div class="card">
+      <h2>כמה נשאר כרווח? (מיליוני ₪)</h2>
+      <p class="explain">רווח נקי רבעוני. סלקום ופרטנר חזרו לרווחיות שיא של יותר מעשור.</p>
+      <canvas id="profitChart" height="230"></canvas>
     </div>
-    <div class="card chart-card">
-      <h2>ניצול חבילות ממוצע לפי מפעיל (%)</h2>
-      <p>אחוז ניצול החבילות שנרכשו — ניצול נמוך = כסף מבוזבז, גבוה מדי = סיכון חריגה.</p>
-      <canvas id="utilChart" height="230"></canvas>
+    <div class="card">
+      <h2>כמה משלם מנוי בחודש?</h2>
+      <p class="explain">הכנסה חודשית ממוצעת ממנוי סלולר (רבעון 3 2026). פלאפון היקרה ביותר, סלקום הזולה.</p>
+      <canvas id="arpuChart" height="230"></canvas>
     </div>
   </div>
 
-  <div class="card" style="margin-bottom:16px">
-    <h2 style="margin:0 0 4px;font-size:1.05rem">בקרת התחשבנויות חודשית מול מפעילים</h2>
-    <p style="color:var(--muted);font-size:.88rem;margin:0 0 10px">חשבונית מול צפי מחושב מהתעבורה: פער מעל סף מסומן לבדיקה לפני אישור תשלום.</p>
-    <table><thead><tr><th>חודש</th><th>מפעיל</th><th>חשבונית ₪</th><th>צפי ₪</th><th>פער ₪</th><th>סטטוס</th></tr></thead>
-    <tbody id="settleBody"></tbody></table>
+  <div class="ranges" id="ranges">
+    <button data-days="30">חודש</button>
+    <button data-days="90" class="active">3 חודשים</button>
+    <button data-days="180">חצי שנה</button>
+    <button data-days="365">שנה</button>
   </div>
 
-  <div class="card" style="margin-bottom:16px">
-    <h2 style="margin:0 0 4px;font-size:1.05rem">בקרת חריגות — ימים חריגים בתעבורה</h2>
-    <p style="color:var(--muted);font-size:.88rem;margin:0 0 10px">זיהוי אוטומטי של קפיצות תעבורה חריגות (מעל פי 2.5 מהממוצע למפעיל) לבדיקה מול המפעיל.</p>
-    <table><thead><tr><th>תאריך</th><th>מפעיל</th><th>מדינה</th><th>תעבורה GB</th><th>ממוצע מפעיל</th><th>יחס</th></tr></thead>
-    <tbody id="anomalyBody"></tbody></table>
-  </div>
-
-
-  <div class="card chart-card" style="margin-bottom:16px">
-    <h2>ענף התקשורת הישראלי — מניות בבורסה (נתונים אמיתיים)</h2>
-    <p>סלקום, פרטנר ובזק (החברה האם של פלאפון), תשואה מצטברת מנורמלת. הוט מובייל פרטית ואינה נסחרת.
-       מקור: Yahoo Finance, מתעדכן אוטומטית כל יום מסחר. <span id="telecomUpdated"></span></p>
-    <canvas id="telecomChart" height="200"></canvas>
-    <table style="margin-top:14px"><thead><tr><th>חברה</th><th>מחיר ₪</th><th>חודש</th><th>3 חודשים</th><th>שנה</th><th>YTD</th></tr></thead>
+  <div class="card">
+    <h2>איך המניות זזות? (נתון יומי אמיתי)</h2>
+    <p class="explain">שינוי מחיר המניה באחוזים מתחילת התקופה. מתעדכן אוטומטית כל יום מסחר מ־Yahoo Finance.
+    <span id="telecomUpdated"></span></p>
+    <canvas id="telecomChart" height="210"></canvas>
+    <table style="margin-top:14px"><thead><tr><th>חברה</th><th>מחיר מניה ₪</th><th>חודש</th><th>3 חודשים</th><th>שנה</th><th>מתחילת השנה</th></tr></thead>
     <tbody id="telecomBody"></tbody></table>
   </div>
 
   <div class="card">
-    <h2 style="margin:0;font-size:1.05rem">מה הדשבורד מדגים</h2>
-    <p style="color:var(--muted);line-height:1.7;margin:8px 0 0">
-      דמו שבניתי כדי להמחיש את עבודת אנליסט הרומינג: שליפת דוחות, התחשבנויות חודשיות,
-      מעקב ניצול חבילות, בקרת חריגות ובניית בקרה לפני אישור חשבוניות.
-      הנתונים סינתטיים ונוצרים בסקריפט Python; בארגון אמיתי אותה לוגיקה תרוץ על SQL מול מערכות ה־BI.
+    <h2>מה לומדים מהמספרים?</h2>
+    <p class="explain" style="font-size:1rem;color:var(--text)">
+      שלוש החברות חזרו להרוויח יפה אחרי שנים קשות. סלקום מובילה ברווח ומקטינה חוב,
+      פרטנר צומחת במנויים ובהכנסה למנוי, ובזק נשארת הענקית של הענף בזכות פלאפון ו־yes.
+      הוט מובייל לא מופיעה כאן כי היא חברה פרטית ולא מפרסמת דוחות.
     </p>
     <div class="skills">
-      <span>ניתוח תעבורת רומינג</span><span>התחשבנויות מפעילים</span><span>בקרת חריגות</span>
-      <span>Python</span><span>SQL</span><span>Excel מתקדם</span><span>Chart.js</span><span>בקרת נתונים</span>
+      <span>ניתוח דוחות כספיים</span><span>השוואת מתחרים</span><span>Python</span>
+      <span>SQL</span><span>Excel מתקדם</span><span>Chart.js</span><span>עדכון נתונים אוטומטי</span>
     </div>
   </div>
 
   <footer>
-    נתוני דמו סינתטיים בלבד — אינם נתוני חברה אמיתית ·
+    מקורות: דוחות רבעוניים של החברות (רבעון 3 2026), גלובס, Yahoo Finance ·
     <a href="https://github.com/dolevNagar/Sales-dashboard-" target="_blank" rel="noopener">קוד המקור</a><br>
     נבנה על ידי <strong>דולב נגר</strong> · אנליסט נתונים ותפעול ·
     <a href="https://www.linkedin.com/in/dolev-nagar-2b2389267/" target="_blank" rel="noopener">LinkedIn</a> ·
@@ -119,82 +108,41 @@
 
 <script>
 const fmt=(v,d=0)=>v.toLocaleString('he-IL',{minimumFractionDigits:d,maximumFractionDigits:d});
-const COLORS=['#0284c7','#db2777','#059669','#d97706','#7c3aed'];
-let DATA=null,charts={};
 const GRID='#e2e8f0',TICK='#64748b';
-function ops(){return [...new Set(DATA.daily.map(r=>r.operator))]}
-function since(days){const t=new Date();t.setDate(t.getDate()-days);
-  return DATA.daily.filter(r=>new Date(r.date)>=t)}
-function sum(rows,k){return rows.reduce((a,r)=>a+r[k],0)}
-function kpis(){
-  const rows=since(30), prev=DATA.daily.filter(r=>{
-    const d=new Date(r.date),now=new Date();
-    return d<new Date(now-30*864e5)&&d>=new Date(now-60*864e5)});
-  const rev=sum(rows,'revenue_ils'),cost=sum(rows,'cost_ils');
-  const util=rows.reduce((a,r)=>a+r.package_utilization_pct,0)/rows.length;
-  const anomalies=DATA.daily.filter(r=>r.anomaly).length;
-  const card=(label,value,sub,color)=>`<div class="card kpi" style="border-top-color:${color}">
-    <div class="label">${label}</div><div class="value">${value}</div><div class="date">${sub}</div></div>`;
-  document.getElementById('kpis').innerHTML=
-    card('תעבורה 30 יום',fmt(sum(rows,'data_gb'))+' GB','מול '+fmt(sum(prev,'data_gb'))+' GB בתקופה קודמת','#0284c7')+
-    card('הכנסות 30 יום',fmt(rev)+' ₪','עלויות '+fmt(cost)+' ₪','#059669')+
-    card('מרווח גולמי',fmt((rev-cost)/rev*100,1)+'%','הכנסות פחות עלויות מפעילים','#db2777')+
-    card('ניצול חבילות ממוצע',fmt(util,1)+'%','יעד: 75–90%','#d97706')+
-    card('חריגות פתוחות',anomalies,'ימים חריגים לבדיקה מול מפעיל','#dc2626');
-}
+const QUARTERS=['רבעון 3 2025','רבעון 4 2025','רבעון 1 2026','רבעון 2 2026','רבעון 3 2026'];
+// הכנסות רבעוניות במיליוני ש"ח, מהדוחות הרשמיים
+const REVENUE={cellcom:[1030,1050,1010,1060,1060],partner:[784,804,770,790,829],bezeq:[2145,2186,2169,2165,2171]};
+// רווח נקי רבעוני במיליוני ש"ח (בזק: בנטרול חד־פעמיים)
+const PROFIT={cellcom:[76,364,72,92,103],partner:[90,78,74,84,101],bezeq:[258,311,300,315,372]};
 function baseOpts(){return{responsive:true,interaction:{mode:'index',intersect:false},
-  scales:{x:{ticks:{color:TICK,maxTicksLimit:8},grid:{color:GRID}},
-          y:{ticks:{color:TICK},grid:{color:GRID}}},
+  scales:{x:{ticks:{color:TICK},grid:{color:GRID}},y:{ticks:{color:TICK},grid:{color:GRID}}},
   plugins:{legend:{labels:{color:'#0f172a'}}}}}
-function line(id,sets){charts[id]?.destroy();
-  charts[id]=new Chart(document.getElementById(id),{type:'line',
-    data:{datasets:sets.map(([label,data,color])=>({label,data,borderColor:color,
-      backgroundColor:color+'26',fill:true,tension:.25,pointRadius:0,borderWidth:2}))},
+function bars(id,sets,labels){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:sets.map(([label,data,color])=>({label,data,backgroundColor:color,borderRadius:5}))},
     options:baseOpts()});}
-function draw(days){
-  const rows=since(days);
-  line('trafficChart',ops().map((op,i)=>[op,
-    rows.filter(r=>r.operator===op).map(r=>({x:r.date,y:r.data_gb})),COLORS[i]]));
-  const byDate={};
-  rows.forEach(r=>{byDate[r.date]??={rev:0,cost:0};byDate[r.date].rev+=r.revenue_ils;byDate[r.date].cost+=r.cost_ils});
-  const dates=Object.keys(byDate).sort();
-  line('marginChart',[['הכנסות',dates.map(d=>({x:d,y:byDate[d].rev})),'#059669'],
-                      ['עלויות',dates.map(d=>({x:d,y:byDate[d].cost})),'#dc2626']]);
-  charts.utilChart?.destroy();
-  charts.utilChart=new Chart(document.getElementById('utilChart'),{type:'bar',
-    data:{labels:ops(),datasets:[{label:'ניצול ממוצע %',
-      data:ops().map(op=>{const r=rows.filter(x=>x.operator===op);
-        return +(r.reduce((a,x)=>a+x.package_utilization_pct,0)/r.length).toFixed(1)}),
-      backgroundColor:COLORS,borderRadius:6}]},
-    options:{...baseOpts(),plugins:{legend:{display:false}},
-      scales:{x:{ticks:{color:TICK},grid:{color:GRID}},
-              y:{min:0,max:100,ticks:{color:TICK},grid:{color:GRID}}}}});
-}
-function tables(){
-  document.getElementById('settleBody').innerHTML=DATA.settlements.slice(0,15).map(s=>
-    `<tr><td>${s.month}</td><td>${s.operator}</td><td class="num">${fmt(s.invoiced_ils)}</td>
-     <td class="num">${fmt(s.expected_ils)}</td>
-     <td class="num ${Math.abs(s.diff_ils)>=4000?'down':''}">${s.diff_ils>0?'+':''}${fmt(s.diff_ils)}</td>
-     <td>${s.status==='אושר'?'✅ אושר':'🔍 בבדיקה'}</td></tr>`).join('');
-  const avg={};ops().forEach(op=>{const r=DATA.daily.filter(x=>x.operator===op&&!x.anomaly);
-    avg[op]=r.reduce((a,x)=>a+x.data_gb,0)/r.length});
-  document.getElementById('anomalyBody').innerHTML=DATA.daily.filter(r=>r.anomaly)
-    .sort((a,b)=>b.date.localeCompare(a.date)).map(r=>
-    `<tr><td>${r.date}</td><td>${r.operator}</td><td>${r.country}</td>
-     <td class="num">${fmt(r.data_gb,1)}</td><td class="num">${fmt(avg[r.operator],1)}</td>
-     <td class="num down">×${fmt(r.data_gb/avg[r.operator],1)}</td></tr>`).join('');
-}
-let TELECOM=null;
+bars('revChart',[['סלקום',REVENUE.cellcom,'#7c3aed'],['פרטנר',REVENUE.partner,'#0284c7'],
+                 ['בזק',REVENUE.bezeq,'#059669']],QUARTERS);
+bars('profitChart',[['סלקום',PROFIT.cellcom,'#7c3aed'],['פרטנר',PROFIT.partner,'#0284c7'],
+                    ['בזק',PROFIT.bezeq,'#059669']],QUARTERS);
+bars('arpuChart',[['הכנסה חודשית למנוי ₪',[40.9,46,49],'#0284c7']],['סלקום','פרטנר','פלאפון']);
+
+let TELECOM=null,telecomChart=null;
 function drawTelecom(days){
   if(!TELECOM)return;
-  const months=days/30, t=new Date(); t.setMonth(t.getMonth()-months);
+  const t=new Date();t.setDate(t.getDate()-days);
   const norm=s=>{const p=TELECOM.series[s].filter(x=>new Date(x.date)>=t);
     const b=p[0].value;return p.map(x=>({x:x.date,y:+((x.value/b-1)*100).toFixed(2)}))};
-  line('telecomChart',[['סלקום',norm('cellcom'),'#7c3aed'],['פרטנר',norm('partner'),'#0284c7'],
-                       ['בזק (פלאפון)',norm('bezeq'),'#059669']]);
+  telecomChart?.destroy();
+  telecomChart=new Chart(document.getElementById('telecomChart'),{type:'line',
+    data:{datasets:[['סלקום','cellcom','#7c3aed'],['פרטנר','partner','#0284c7'],['בזק','bezeq','#059669']]
+      .map(([label,s,color])=>({label,data:norm(s),borderColor:color,backgroundColor:color+'26',
+        fill:true,tension:.25,pointRadius:0,borderWidth:2.5}))},
+    options:{...baseOpts(),scales:{x:{ticks:{color:TICK,maxTicksLimit:8},grid:{color:GRID}},
+      y:{ticks:{color:TICK},grid:{color:GRID}}}}});
 }
 function telecomTable(){
-  const rows=[['סלקום','cellcom'],['פרטנר','partner'],['בזק (פלאפון)','bezeq']];
+  const rows=[['סלקום','cellcom'],['פרטנר','partner'],['בזק','bezeq']];
   const cell=v=>`<td class="num ${v>0?'up':v<0?'down':''}">${v>0?'+':''}${fmt(v,1)}%</td>`;
   document.getElementById('telecomBody').innerHTML=rows.map(([label,s])=>{
     const ser=TELECOM.series[s],l=ser.at(-1);
@@ -209,13 +157,11 @@ function telecomTable(){
   document.getElementById('telecomUpdated').textContent=
     'עודכן '+new Date(TELECOM.updated_at).toLocaleDateString('he-IL')+'.';
 }
-fetch('telecom.json').then(r=>r.json()).then(d=>{TELECOM=d;telecomTable();drawTelecom(90)}).catch(()=>{});
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;kpis();tables();draw(90);
-  document.getElementById('ranges').addEventListener('click',e=>{
-    if(e.target.tagName!=='BUTTON')return;
-    document.querySelectorAll('#ranges button').forEach(b=>b.classList.remove('active'));
-    e.target.classList.add('active');draw(+e.target.dataset.days);drawTelecom(+e.target.dataset.days);});
-});
+fetch('telecom.json').then(r=>r.json()).then(d=>{TELECOM=d;telecomTable();drawTelecom(90)});
+document.getElementById('ranges').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#ranges button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');drawTelecom(+e.target.dataset.days);});
 </script>
 </body>
 </html>
