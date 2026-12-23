@@ -85,6 +85,16 @@
     <tbody id="anomalyBody"></tbody></table>
   </div>
 
+
+  <div class="card chart-card" style="margin-bottom:16px">
+    <h2>ענף התקשורת הישראלי — מניות בבורסה (נתונים אמיתיים)</h2>
+    <p>סלקום, פרטנר ובזק (החברה האם של פלאפון), תשואה מצטברת מנורמלת. הוט מובייל פרטית ואינה נסחרת.
+       מקור: Yahoo Finance, מתעדכן אוטומטית כל יום מסחר. <span id="telecomUpdated"></span></p>
+    <canvas id="telecomChart" height="200"></canvas>
+    <table style="margin-top:14px"><thead><tr><th>חברה</th><th>מחיר ₪</th><th>חודש</th><th>3 חודשים</th><th>שנה</th><th>YTD</th></tr></thead>
+    <tbody id="telecomBody"></tbody></table>
+  </div>
+
   <div class="card">
     <h2 style="margin:0;font-size:1.05rem">מה הדשבורד מדגים</h2>
     <p style="color:var(--muted);line-height:1.7;margin:8px 0 0">
@@ -174,11 +184,37 @@ function tables(){
      <td class="num">${fmt(r.data_gb,1)}</td><td class="num">${fmt(avg[r.operator],1)}</td>
      <td class="num down">×${fmt(r.data_gb/avg[r.operator],1)}</td></tr>`).join('');
 }
+let TELECOM=null;
+function drawTelecom(days){
+  if(!TELECOM)return;
+  const months=days/30, t=new Date(); t.setMonth(t.getMonth()-months);
+  const norm=s=>{const p=TELECOM.series[s].filter(x=>new Date(x.date)>=t);
+    const b=p[0].value;return p.map(x=>({x:x.date,y:+((x.value/b-1)*100).toFixed(2)}))};
+  line('telecomChart',[['סלקום',norm('cellcom'),'#7c3aed'],['פרטנר',norm('partner'),'#0284c7'],
+                       ['בזק (פלאפון)',norm('bezeq'),'#059669']]);
+}
+function telecomTable(){
+  const rows=[['סלקום','cellcom'],['פרטנר','partner'],['בזק (פלאפון)','bezeq']];
+  const cell=v=>`<td class="num ${v>0?'up':v<0?'down':''}">${v>0?'+':''}${fmt(v,1)}%</td>`;
+  document.getElementById('telecomBody').innerHTML=rows.map(([label,s])=>{
+    const ser=TELECOM.series[s],l=ser.at(-1);
+    const at=fn=>{const t=new Date(l.date);fn(t);
+      return ser.reduce((b,p)=>Math.abs(new Date(p.date)-t)<Math.abs(new Date(b.date)-t)?p:b)};
+    const ret=p=>(l.value/p.value-1)*100;
+    const ytd=ser.find(p=>p.date>=l.date.slice(0,4)+'-01-01')||ser[0];
+    const vals=[ret(at(t=>t.setMonth(t.getMonth()-1))),ret(at(t=>t.setMonth(t.getMonth()-3))),
+                ret(at(t=>t.setFullYear(t.getFullYear()-1))),ret(ytd)];
+    return `<tr><td>${label}</td><td class="num">${fmt(l.value,2)}</td>${vals.map(cell).join('')}</tr>`;
+  }).join('');
+  document.getElementById('telecomUpdated').textContent=
+    'עודכן '+new Date(TELECOM.updated_at).toLocaleDateString('he-IL')+'.';
+}
+fetch('telecom.json').then(r=>r.json()).then(d=>{TELECOM=d;telecomTable();drawTelecom(90)}).catch(()=>{});
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;kpis();tables();draw(90);
   document.getElementById('ranges').addEventListener('click',e=>{
     if(e.target.tagName!=='BUTTON')return;
     document.querySelectorAll('#ranges button').forEach(b=>b.classList.remove('active'));
-    e.target.classList.add('active');draw(+e.target.dataset.days);});
+    e.target.classList.add('active');draw(+e.target.dataset.days);drawTelecom(+e.target.dataset.days);});
 });
 </script>
 </body>
